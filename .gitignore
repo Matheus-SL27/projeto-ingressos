@@ -1,0 +1,15 @@
+# Node & Nuxt (Dependências pesadas)
+node_modules/
+**/node_modules/
+
+# Arquivos de Build do Nuxt (Frontend)
+.nuxt/
+**/ .nuxt/
+.output/
+**/ .output/
+dist/
+
+# Configurações locais e Segredos (Segurança máxima)
+.env
+**/ .env
+.DS_Store
