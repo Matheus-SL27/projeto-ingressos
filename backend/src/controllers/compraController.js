@@ -1,10 +1,11 @@
 import { Compra } from "../models/compraModel.js";
 import { Evento } from "../models/eventoModel.js";
 
+
 export const realizarCompra = async (req, res)=>{
     try{
-        const {usuarioId, eventoId, setorEscolhido, quantidade} = req.body //puxe apenas o que o usuario do front pode enviar
-
+        const {eventoId, setorEscolhido, quantidade} = req.body //puxe apenas o que o usuario do front pode enviar
+        const usuarioId = req.usuarioId
         if (!quantidade || quantidade < 1 || quantidade > 4) {
             return res.status(400).json({ mensagem: "Você só pode comprar entre 1 and 4 ingressos por pedido." });
         }// se não ter nada na variavel sou comprar mais de 4 ingressos, isso vai barrar e cancelar essa função realizar compra
