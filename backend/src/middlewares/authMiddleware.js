@@ -2,25 +2,39 @@ import jwt from 'jsonwebtoken'
 
 export const autenticarUsuario = (req, res, next)=>{
     try{
-        const authHeader = req.headers.authorization 
+        const authHeader = req.headers.authorization //chega o token mais uma palavra
 
         if(!authHeader){
             return res.status(401).json({mensage:'Token não fornecido'})
         }
-
-        const token = authHeader.split(' ')[1] 
+ 
+        const token = authHeader.split(' ')[1] //separa o bearer do token 
 
         const decodificado = jwt.verify(token, process.env.JWT_SECRET)
 
         req.usuarioId = decodificado.id
+        req.usuarioTipo = decodificado.tipo
 
-        next()
+        next() // se por algum motivo o codigo não chegar aqui, o rota compra não vai realizarCompra
     }catch(err){
         res.status(401).json({messagem:'token inválido ou expirado', err:err.message})
     }
 }
 
+export const verificarAdmin = (req, res, next)=>{
 
+    try{
+        if(req.usuarioTipo !== 'admin'){
+            return res.status(403).json({message: 'Acesso negado. Essa área é excluiva para Administradores'})
+        }
+        next()
+    }catch(err){
+        res.status(500).json({messagem:'erro inesperado', err:err.message})
+    }
+
+    
+
+}
 
 
 //diferença de req.body para req.header
