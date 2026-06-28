@@ -4,7 +4,7 @@ Projeto de um ecossistema completo de venda de ingressos para shows e eventos, d
 
 ## 🚀 Tecnologias Utilizadas
 
-- **Frontend:** Nuxt.js, Vue.js, TailwindCSS (ou Shadcn/ui)
+- **Frontend:** Nuxt.js, Vue.js, TailwindCSS 
 - **Backend:** Node.js, Express.js
 - **Banco de Dados:** MongoDB, Mongoose
 - **Segurança:** Bcrypt para hashing de senhas
